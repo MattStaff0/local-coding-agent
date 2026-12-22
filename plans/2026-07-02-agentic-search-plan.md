@@ -1,6 +1,6 @@
 ---
 date: 2026-07-02
-repo: /Users/matt_staff/Desktop/local-coding-agent
+repo: local-coding-agent (repo root)
 status: implemented (Tasks 1-6; Task 7 live smoke pending on Ollama PC)
 ---
 

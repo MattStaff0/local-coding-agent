@@ -6,7 +6,9 @@ search locally indexed documentation, propose confirmed edits, and run a narrow
 set of confirmed checks through a local Ollama model.
 
 The goal is to start simple and build toward a local coding agent that can read
-docs, understand a repo, suggest patches, and eventually run safe commands.
+docs, understand a repo, and suggest patches. It can already run allowlisted
+checks (`pytest` and `python`) after you confirm each one; widening that set
+is a deliberate review decision.
 
 **New here? Start with the [guide](guide/setup.md):**
 [setup](guide/setup.md) · [usage](guide/usage.md) ·
@@ -36,7 +38,7 @@ show compact tool trace + docs labels; persist clean root-scoped history
 ## Project Structure
 
 ```text
-local-ai-coding-agent/
+local-coding-agent/
 |-- docs/          # Markdown documentation to index
 |-- src/
 |   |-- rag.py            # Source of truth for RAG logic
@@ -47,7 +49,7 @@ local-ai-coding-agent/
 |   |-- agent_tools.py    # Sandboxed list/grep/read tools for the agent
 |   `-- eval_retrieval.py # Scores retrieval against tests/golden.yaml
 |-- guide/         # Setup, usage, example flows, troubleshooting
-|-- eval/          # Created by the eval scripts; commit reports after runs
+|-- eval/          # Reports from src/eval_*.py; not in the repo until a run is committed
 |-- tests/         # Pytest suite (no Ollama needed to run it)
 |-- .github/       # CI: pytest on every push and pull request
 |-- sources.yaml   # Registry of doc sources and URLs to fetch
